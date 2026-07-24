@@ -1,0 +1,237 @@
+/*
+ * 刊读蓝主题 - 基于 Lapis (Author - YiNN)
+ * 深度阅读风：纯白底 / 衬线蓝色标题 / 密排阅读 / 行高1.75 / 16px缩进
+ * 用法: wenyan publish -f <md> -c editorial-blue.css -h solarized-light
+ */
+
+:root {
+    --text-color: #40464f;
+    --primary-color: #4870ac;
+    --bg-color: #ffffff;
+    --marker-color: #a2b6d4;
+    --source-color: #a8a8a9;
+    --header-span-color: var(--primary-color);
+    --block-bg-color: #f6f8fa;
+}
+#wenyan {
+    line-height: 1.75;
+    font-size: 15px;
+}
+
+/* === 段落：左右缩进 16px === */
+#wenyan p {
+    margin: 1em 0;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+#wenyan strong {
+    color: var(--primary-color);
+}
+#wenyan a {
+    word-wrap: break-word;
+    color: var(--primary-color);
+}
+#wenyan h4,
+#wenyan h5,
+#wenyan h6 {
+    font-weight: normal;
+}
+#wenyan h1,
+#wenyan h2,
+#wenyan h3,
+#wenyan h4,
+#wenyan h5,
+#wenyan h6 {
+    padding: 0px;
+    color: var(--primary-color);
+    margin: 1.5em 0 1em;
+}
+#wenyan h1 {
+    text-align: center;
+    font-size: 1.5em;
+}
+
+/* === 刊读风标题：蓝色衬线文字，无背景，底部细线 === */
+#wenyan h2 {
+    background-color: transparent;
+    border-radius: 0;
+    display: block;
+    padding: 0 0 0.4em 0;
+    margin: 1.8em 16px 1em;
+    font-size: 18px;
+    font-weight: bold;
+    font-family: Georgia, "Times New Roman", serif;
+    border-bottom: 2px solid var(--primary-color);
+}
+#wenyan h2,
+#wenyan h2 code {
+    background-color: transparent;
+}
+#wenyan h2,
+#wenyan h2 a,
+#wenyan h2 code,
+#wenyan h2 strong {
+    color: var(--primary-color);
+}
+#wenyan h3 {
+    font-size: 16px;
+    color: var(--primary-color);
+    margin: 1.5em 16px 0.5em;
+}
+#wenyan h4 {
+    font-size: 1.2em;
+}
+#wenyan h5 {
+    font-size: 1.2em;
+}
+#wenyan h6 {
+    font-size: 1.2em;
+}
+#wenyan > ul,
+#wenyan > ol {
+    padding-left: 1rem;
+}
+#wenyan ul,
+#wenyan ol {
+    margin-left: 1rem;
+    font-size: 0.9rem;
+}
+#wenyan ul {
+    list-style-type: disc;
+}
+#wenyan ul ul {
+    list-style-type: circle;
+}
+#wenyan ol {
+    list-style-type: decimal;
+}
+#wenyan em {
+    padding: 0 3px 0 0;
+}
+
+/* === 引用块：浅灰底 + 蓝色左边框 === */
+#wenyan blockquote {
+    display: block;
+    font-size: 0.9em;
+    border-left: 3px solid var(--primary-color);
+    padding: 0.5em 1em;
+    margin: 0 16px;
+    background: var(--block-bg-color);
+    color: var(--text-color);
+}
+
+#wenyan p code {
+    color: var(--primary-color);
+    font-size: 0.9em;
+    font-weight: normal;
+    word-wrap: break-word;
+    padding: 2px 4px 2px;
+    border-radius: 3px;
+    margin: 2px;
+    background-color: var(--block-bg-color);
+    word-break: break-all;
+}
+#wenyan img {
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    display: block;
+}
+#wenyan table {
+    display: table;
+    text-align: justify;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin: 1.4em auto;
+    max-width: 100%;
+    table-layout: fixed;
+    text-align: left;
+    overflow: auto;
+    word-wrap: break-word;
+    word-break: break-all;
+}
+#wenyan table th,
+#wenyan table td {
+    border: 1px solid #d9dfe4;
+    padding: 9px 12px;
+    font-size: 0.75em;
+    line-height: 22px;
+    vertical-align: top;
+}
+#wenyan table th {
+    text-align: center;
+    font-weight: bold;
+    color: var(--primary-color);
+    background: #f7f7f7;
+}
+#wenyan hr {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    border: 0;
+    border-top: 1px solid #eef2f5;
+    border-radius: 2px;
+}
+#wenyan pre {
+    border-radius: 5px;
+    line-height: 2;
+    margin: 1em 0.5em;
+    padding: .5em;
+    box-shadow: rgba(0, 0, 0, 0.55) 0px 1px 5px;
+    font-size: 12px;
+}
+#wenyan pre code {
+    display: block;
+    overflow-x: auto;
+    margin: .5em;
+    padding: 0;
+}
+#wenyan .footnote {
+    color: var(--primary-color);
+}
+#wenyan #footnotes p {
+    display: flex;
+    margin: 0;
+    font-size: 0.9em;
+}
+#wenyan .footnote-num {
+    display: inline;
+    width: 10%;
+}
+#wenyan .footnote-txt {
+    display: inline;
+    width: 90%;
+    word-wrap: break-word;
+    word-break: break-all;
+}
+
+/* === 刊读蓝自定义样式 === */
+
+/* 分隔符（兼容润承蓝模板，刊读蓝用细线代替） */
+#wenyan .separator {
+    text-align: center;
+    margin: 2em 16px;
+    padding: 0;
+    color: #ccc;
+    font-size: 12px;
+    letter-spacing: 0.8em;
+}
+
+/* 图注 - 破折号前缀，灰色小字 */
+#wenyan .caption {
+    font-size: 13px;
+    color: #999;
+    text-align: center;
+    margin: 0.5em 16px 1.5em;
+    padding: 0;
+}
+
+/* 品牌签名 - 14px 斜体居中 */
+#wenyan .brand-sign {
+    text-align: center;
+    font-size: 14px;
+    font-style: italic;
+    color: #5F5E5A;
+    margin-top: 2em;
+    padding: 0;
+}
