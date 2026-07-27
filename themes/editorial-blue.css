@@ -50,15 +50,16 @@
     margin: 1em 0 1.2em;
 }
 
-/* === 杂志风章节编号（小字 01.）=== */
+/* === 杂志风章节编号（小字 01. 黑体加粗）=== */
 #wenyan h3 {
     font-size: 14px;
-    font-weight: normal;
+    font-weight: bold;
     color: var(--number-color);
     letter-spacing: 0.1em;
     margin: 2.5em 16px 0;
     padding-top: 1.2em;
     border-top: 1px solid var(--line-color);
+    font-family: "Heiti SC", "PingFang SC", "Microsoft YaHei", "SimHei", sans-serif;
 }
 
 /* === 杂志风大标题（紧跟编号）=== */
@@ -194,12 +195,9 @@
     background: #f7f7f7;
 }
 
-/* === 水平分隔线：渐变横线 === */
+/* === 水平分隔线：隐藏（标题顶线已分隔，不重复） === */
 #wenyan hr {
-    margin: 2.5em 16px;
-    border: 0;
-    height: 1px;
-    background: var(--separator-gradient);
+    display: none;
 }
 
 #wenyan pre {
@@ -237,21 +235,12 @@
 
 /* === 刊读蓝自定义样式 === */
 
-/* 分隔符：隐藏花朵，改成渐变横线 */
+/* 分隔符：隐藏（标题顶线已分隔，不重复） */
 #wenyan .separator {
-    display: block;
-    margin: 2.5em 16px;
-    padding: 0;
-    font-size: 0;
-    color: transparent;
-    position: relative;
+    display: none;
 }
 #wenyan .separator::before {
-    content: "";
-    display: block;
-    height: 1px;
-    background: var(--separator-gradient);
-    width: 100%;
+    display: none;
 }
 
 /* 图注 - 破折号前缀，灰色小字 */
