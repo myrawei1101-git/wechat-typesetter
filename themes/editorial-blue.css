@@ -1,21 +1,30 @@
 /*
- * 刊读蓝主题 - 基于 Lapis (Author - YiNN)
- * 深度阅读风：纯白底 / 衬线蓝色标题 / 密排阅读 / 行高1.75 / 16px缩进
+ * 刊读蓝主题 v2.0 - 基于 Lapis (Author - YiNN) 深度改造
+ * 杂志阅读风：纯白底 / 灰顶线标题 / 渐变引用块 / 渐变横线分隔
+ * 灵感色板：晨曦山脉（深靛蓝 #1e3a5f → 雾蓝 #4a6fa5 → 暖沙 #d4a373）
  * 用法: wenyan publish -f <md> -c editorial-blue.css -h solarized-light
  */
 
 :root {
-    --text-color: #40464f;
-    --primary-color: #4870ac;
+    --text-color: #2c3e50;
+    --title-color: #1a1a1a;
+    --number-color: #5a6a7a;
+    --primary-color: #1e3a5f;       /* 深靛蓝 */
+    --primary-mid: #4a6fa5;         /* 雾蓝 */
+    --accent-color: #d4a373;        /* 暖沙 */
+    --accent-light: #f0e6d8;        /* 浅米色 */
     --bg-color: #ffffff;
-    --marker-color: #a2b6d4;
-    --source-color: #a8a8a9;
+    --line-color: #e0e2e6;
+    --source-color: #888888;
     --header-span-color: var(--primary-color);
-    --block-bg-color: #f6f8fa;
+    --blockquote-gradient: linear-gradient(135deg, rgba(30,58,95,0.06) 0%, rgba(212,163,115,0.10) 100%);
+    --separator-gradient: linear-gradient(90deg, transparent 0%, var(--accent-color) 50%, transparent 100%);
 }
+
 #wenyan {
-    line-height: 1.75;
+    line-height: 1.8;
     font-size: 15px;
+    color: var(--text-color);
 }
 
 /* === 段落：左右缩进 16px === */
@@ -32,62 +41,80 @@
     word-wrap: break-word;
     color: var(--primary-color);
 }
+
+/* === h1 标题居中 === */
+#wenyan h1 {
+    text-align: center;
+    font-size: 1.5em;
+    color: var(--title-color);
+    margin: 1em 0 1.2em;
+}
+
+/* === 杂志风章节编号（小字 01.）=== */
+#wenyan h3 {
+    font-size: 14px;
+    font-weight: normal;
+    color: var(--number-color);
+    letter-spacing: 0.1em;
+    margin: 2.5em 16px 0;
+    padding-top: 1.2em;
+    border-top: 1px solid var(--line-color);
+}
+
+/* === 杂志风大标题（紧跟编号）=== */
+#wenyan h2 {
+    background-color: transparent;
+    border-radius: 0;
+    display: block;
+    padding: 0;
+    margin: 0.2em 16px 1em;
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--title-color);
+    border: none;
+    line-height: 1.35;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", Arial, sans-serif;
+}
+
+/* 编号 + 标题组合时，大标题不需要再画顶线 */
+#wenyan h3 + h2 {
+    margin-top: 0.2em;
+    padding-top: 0;
+    border-top: none;
+}
+
+/* 没有编号前缀的 h2，保留顶线 */
+#wenyan h2:not(h3 + h2) {
+    padding-top: 1em;
+    border-top: 1px solid var(--line-color);
+}
+
+#wenyan h2,
+#wenyan h2 code,
+#wenyan h2 a,
+#wenyan h2 strong {
+    background-color: transparent;
+    color: var(--title-color);
+}
+
 #wenyan h4,
 #wenyan h5,
 #wenyan h6 {
     font-weight: normal;
 }
-#wenyan h1,
-#wenyan h2,
-#wenyan h3,
-#wenyan h4,
-#wenyan h5,
-#wenyan h6 {
-    padding: 0px;
-    color: var(--primary-color);
-    margin: 1.5em 0 1em;
-}
-#wenyan h1 {
-    text-align: center;
-    font-size: 1.5em;
-}
 
-/* === 刊读风标题：蓝色衬线文字，无背景，底部细线 === */
-#wenyan h2 {
-    background-color: transparent;
-    border-radius: 0;
-    display: block;
-    padding: 0 0 0.4em 0;
-    margin: 1.8em 16px 1em;
-    font-size: 18px;
-    font-weight: bold;
-    font-family: Georgia, "Times New Roman", serif;
-    border-bottom: 2px solid var(--primary-color);
-}
-#wenyan h2,
-#wenyan h2 code {
-    background-color: transparent;
-}
-#wenyan h2,
-#wenyan h2 a,
-#wenyan h2 code,
-#wenyan h2 strong {
-    color: var(--primary-color);
-}
-#wenyan h3 {
-    font-size: 16px;
+#wenyan h4 {
+    font-size: 1.1em;
     color: var(--primary-color);
     margin: 1.5em 16px 0.5em;
 }
-#wenyan h4 {
-    font-size: 1.2em;
-}
 #wenyan h5 {
-    font-size: 1.2em;
+    font-size: 1.1em;
 }
 #wenyan h6 {
-    font-size: 1.2em;
+    font-size: 1.1em;
 }
+
 #wenyan > ul,
 #wenyan > ol {
     padding-left: 1rem;
@@ -110,15 +137,16 @@
     padding: 0 3px 0 0;
 }
 
-/* === 引用块：浅灰底 + 蓝色左边框 === */
+/* === 引用块：晨曦渐变底 === */
 #wenyan blockquote {
     display: block;
-    font-size: 0.9em;
-    border-left: 3px solid var(--primary-color);
-    padding: 0.5em 1em;
-    margin: 0 16px;
-    background: var(--block-bg-color);
+    font-size: 0.95em;
+    border-left: none;
+    padding: 1em 1.2em;
+    margin: 1em 16px;
+    background: var(--blockquote-gradient);
     color: var(--text-color);
+    border-radius: 4px;
 }
 
 #wenyan p code {
@@ -129,7 +157,7 @@
     padding: 2px 4px 2px;
     border-radius: 3px;
     margin: 2px;
-    background-color: var(--block-bg-color);
+    background-color: rgba(30, 58, 95, 0.06);
     word-break: break-all;
 }
 #wenyan img {
@@ -165,13 +193,15 @@
     color: var(--primary-color);
     background: #f7f7f7;
 }
+
+/* === 水平分隔线：渐变横线 === */
 #wenyan hr {
-    margin-top: 20px;
-    margin-bottom: 20px;
+    margin: 2.5em 16px;
     border: 0;
-    border-top: 1px solid #eef2f5;
-    border-radius: 2px;
+    height: 1px;
+    background: var(--separator-gradient);
 }
+
 #wenyan pre {
     border-radius: 5px;
     line-height: 2;
@@ -207,20 +237,27 @@
 
 /* === 刊读蓝自定义样式 === */
 
-/* 分隔符（兼容润承蓝模板，刊读蓝用细线代替） */
+/* 分隔符：隐藏花朵，改成渐变横线 */
 #wenyan .separator {
-    text-align: center;
-    margin: 2em 16px;
+    display: block;
+    margin: 2.5em 16px;
     padding: 0;
-    color: #ccc;
-    font-size: 12px;
-    letter-spacing: 0.8em;
+    font-size: 0;
+    color: transparent;
+    position: relative;
+}
+#wenyan .separator::before {
+    content: "";
+    display: block;
+    height: 1px;
+    background: var(--separator-gradient);
+    width: 100%;
 }
 
 /* 图注 - 破折号前缀，灰色小字 */
 #wenyan .caption {
     font-size: 13px;
-    color: #999;
+    color: var(--source-color);
     text-align: center;
     margin: 0.5em 16px 1.5em;
     padding: 0;
